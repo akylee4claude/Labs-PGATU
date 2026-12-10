@@ -5,8 +5,8 @@ from applicants_csv import read_applicants
 
 def main():
     groups = {}
+    #Пихаем оценки в кортэж и группируем по полу(row["gender"])
     for row in read_applicants():
-        #оценки абитуриента - в кортеже, пол - ключ
         scores = (row["rate_r"], row["rate_m"], row["rate_i"], row["rate_s"])
         groups.setdefault(row["gender"], []).append(scores)
 
